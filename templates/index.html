@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">📚 Book Suggestion System</h2>
+
+<!-- Suggestion Button -->
+<button class="btn btn-primary" id="suggestBtn">Get Book Suggestion</button>
+
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title">Book Suggestion</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h4 id="bookTitle"></h4>
+        <p><strong>Author:</strong> <span id="bookAuthor"></span></p>
+        <p><strong>Year:</strong> <span id="bookYear"></span></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById("suggestBtn").addEventListener("click", async () => {
+  const res = await fetch("/api/book/suggest");
+  const book = await res.json();
+
+  document.getElementById("bookTitle").innerText = book.title;
+  document.getElementById("bookAuthor").innerText = book.author;
+  document.getElementById("bookYear").innerText = book.year;
+
+  const modal = new bootstrap.Modal(document.getElementById("bookModal"));
+  modal.show();
+});
+</script>
+{% endblock %}
